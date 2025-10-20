@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chúc mừng Ngày Phụ Nữ Việt Nam 20/10 💐</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffe6f2, #fff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-family: 'Segoe UI', sans-serif;
+      position: relative;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #e91e63;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+    }
+
+    p {
+      font-size: 1.5rem;
+      color: #ff4081;
+      margin-top: 10px;
+      opacity: 0;
+      animation: fadeIn 2s 1.5s forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4081;
+      font-size: 20px;
+      animation: floatUp 4s ease-in-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    .flower {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        background-image: url('flower.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        animation: fall 10s linear infinite;
+        opacity: 0.9;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10%) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Nút bật nhạc */
+    #playButton {
+      position: absolute;
+      top: 80%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #ff4081;
+      color: white;
+      font-size: 1.8rem;
+      padding: 20px 40px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      z-index: 9999;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 480px) { /* điện thoại nhỏ */
+      h1 { font-size: 2rem; }
+      p { font-size: 1rem; margin-top: 8px; }
+      #playButton { font-size: 1.4rem; padding: 15px 30px; top: 75%; }
+    }
+
+    @media (min-width: 481px) and (max-width: 768px) { /* điện thoại trung bình */
+      h1 { font-size: 2.5rem; }
+      p { font-size: 1.2rem; margin-top: 9px; }
+      #playButton { font-size: 1.6rem; padding: 18px 35px; top: 72%; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) { /* tablet nhỏ */
+      h1 { font-size: 2.8rem; }
+      p { font-size: 1.4rem; margin-top: 10px; }
+      #playButton { font-size: 1.7rem; padding: 19px 38px; top: 80%; }
+    }
+
+  </style>
+</head>
+<body>
+    
+    <h1>💐 Chúc mừng Ngày Phụ Nữ Việt Nam 20/10 💐</h1>
+    <p>Gửi đến vợ yêu – người phụ nữ tuyệt vời nhất của anh 💖</p>
+    <p>Chúc em luôn xinh đẹp rạng rỡ, hạnh phúc trọn vẹn, được yêu thương mỗi ngày và luôn gặp may mắn trong mọi việc 💕</p>
+
+    <button id="playButton">🎵 Bấm để bật nhạc</button>
+
+    <audio id="bgMusic" loop>
+        <source src="anhlacuaem.mp3" type="audio/mpeg">
+        Trình duyệt của bạn không hỗ trợ phát nhạc.
+    </audio>
+
+  <script>
+    // Hiệu ứng trái tim bay
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+    setInterval(createHeart, 300);
+
+    // Hiệu ứng hoa rơi
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (5 + Math.random() * 5) + 's';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 10000);
+    }
+    setInterval(createFlower, 500);
+
+    // Bật nhạc khi click nút
+    const playButton = document.getElementById('playButton');
+    const music = document.getElementById('bgMusic');
+
+    playButton.addEventListener('click', () => {
+      music.play().then(() => {
+        console.log('🎵 Nhạc phát thành công!');
+      }).catch(err => console.log('⚠️ Lỗi khi phát nhạc:', err));
+      playButton.style.display = 'none'; // ẩn nút sau khi bật nhạc
+    });
+  </script>
+
+</body>
+</html>
